@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/path-exists/1](https://www.geeksforgeeks.org/problems/path-exists/1) |
-| Submitted | 2026-11-28T12:36:35.591Z |
+| URL | [https://www.geeksforgeeks.org/problems/minimum-number-of-edges-between-two-vertices/1](https://www.geeksforgeeks.org/problems/minimum-number-of-edges-between-two-vertices/1) |
+| Submitted | 2026-11-29T06:32:17.663Z |
 
 
 ## Problem Statement
@@ -16,23 +16,24 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def checkPath(self, adj: list[list[int]], u: int, v: int) -> bool:
-        visited = [False] * len(adj)
-        stack = [u]
-        visited[u] = True
+    def minEdges(self, adj: list[list[int]], u: int, v: int) -> int:
+        n = len(adj)
+        dist = [-1] * n
+        q = deque([u])
+        dist[u] = 0
 
-        while stack:
-            node = stack.pop()
+        while q:
+            node = q.popleft()
 
             if node == v:
-                return True
+                return dist[node]
 
             for nei in adj[node]:
-                if not visited[nei]:
-                    visited[nei] = True
-                    stack.append(nei)
+                if dist[nei] == -1:
+                    dist[nei] = dist[node] + 1
+                    q.append(nei)
 
-        return False
+        return -1
 ```
 
 ---

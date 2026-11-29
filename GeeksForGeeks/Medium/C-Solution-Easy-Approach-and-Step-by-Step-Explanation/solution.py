@@ -1,18 +1,19 @@
 class Solution:
-    def checkPath(self, adj: list[list[int]], u: int, v: int) -> bool:
-        visited = [False] * len(adj)
-        stack = [u]
-        visited[u] = True
+    def minEdges(self, adj: list[list[int]], u: int, v: int) -> int:
+        n = len(adj)
+        dist = [-1] * n
+        q = deque([u])
+        dist[u] = 0
 
-        while stack:
-            node = stack.pop()
+        while q:
+            node = q.popleft()
 
             if node == v:
-                return True
+                return dist[node]
 
             for nei in adj[node]:
-                if not visited[nei]:
-                    visited[nei] = True
-                    stack.append(nei)
+                if dist[nei] == -1:
+                    dist[nei] = dist[node] + 1
+                    q.append(nei)
 
-        return False
+        return -1
