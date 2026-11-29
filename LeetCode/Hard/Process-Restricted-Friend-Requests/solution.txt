@@ -21,18 +21,14 @@ class Solution:
                 ans.append(True)
                 continue
             valid = True
-
             for u, v in restrictions:
                 ru, rv = find(u), find(v)
-
                 if (ru == rx and rv == ry) or (ru == ry and rv == rx):
                     valid = False
                     break
-
             if valid:
                 union(rx, ry)
                 ans.append(True)
             else:
                 ans.append(False)
-
         return ans

@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/process-restricted-friend-requests/](https://leetcode.com/problems/process-restricted-friend-requests/) |
-| Submitted | 2026-11-29T06:06:35.504Z |
+| Submitted | 2026-11-29T06:06:44.358Z |
 
 
 ## Problem Statement
@@ -93,20 +93,16 @@ class Solution:
                 ans.append(True)
                 continue
             valid = True
-
             for u, v in restrictions:
                 ru, rv = find(u), find(v)
-
                 if (ru == rx and rv == ry) or (ru == ry and rv == rx):
                     valid = False
                     break
-
             if valid:
                 union(rx, ry)
                 ans.append(True)
             else:
                 ans.append(False)
-
         return ans
 ```
 
