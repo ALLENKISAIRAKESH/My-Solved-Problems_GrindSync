@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/process-restricted-friend-requests/](https://leetcode.com/problems/process-restricted-friend-requests/) |
-| Submitted | 2026-11-29T06:06:27.172Z |
+| Submitted | 2026-11-29T06:06:35.504Z |
 
 
 ## Problem Statement
@@ -74,12 +74,10 @@ class Solution:
     def friendRequests(self, n: int, restrictions: list[list[int]], requests: list[list[int]]) -> list[bool]:
         parent = list(range(n))
         size = [1] * n
-
         def find(x):
             if parent[x] != x:
                 parent[x] = find(parent[x])
             return parent[x]
-
         def union(x, y):
             rx, ry = find(x), find(y)
             if rx == ry:
@@ -88,16 +86,12 @@ class Solution:
                 rx, ry = ry, rx
             parent[ry] = rx
             size[rx] += size[ry]
-
         ans = []
-
         for x, y in requests:
             rx, ry = find(x), find(y)
-
             if rx == ry:
                 ans.append(True)
                 continue
-
             valid = True
 
             for u, v in restrictions:
