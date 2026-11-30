@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | tag |
 | URL | [https://leetcode.com/problems/apply-discount-every-n-orders/](https://leetcode.com/problems/apply-discount-every-n-orders/) |
-| Submitted | 2026-11-30T16:45:33.726Z |
+| Submitted | 2026-11-30T16:45:39.637Z |
 
 
 ## Problem Statement
@@ -72,24 +72,18 @@ Constraints:
 
 ```tag
 class Cashier:
-
     def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
         self.n = n
         self.discount = discount
         self.count = 0
         self.price_map = dict(zip(products, prices))
-
     def getBill(self, product: list[int], amount: list[int]) -> float:
         bill = 0
-
         for p, a in zip(product, amount):
             bill += self.price_map[p] * a
-
         self.count += 1
-
         if self.count % self.n == 0:
             bill *= (100 - self.discount) / 100
-
         return bill
 # Your Cashier object will be instantiated and called as such:
 # obj = Cashier(n, discount, products, prices)
