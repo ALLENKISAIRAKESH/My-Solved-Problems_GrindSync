@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/ugly-number-iii/](https://leetcode.com/problems/ugly-number-iii/) |
-| Submitted | 2026-12-01T08:43:35.157Z |
+| Submitted | 2026-12-01T08:43:41.001Z |
 
 
 ## Problem Statement
@@ -45,8 +45,6 @@ Constraints:
 ## Solution
 
 ```original
-from math import gcd
-
 class Solution:
     def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
         def lcm(x, y):

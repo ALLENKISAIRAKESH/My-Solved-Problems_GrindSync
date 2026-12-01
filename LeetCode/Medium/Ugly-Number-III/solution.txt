@@ -1,5 +1,3 @@
-from math import gcd
-
 class Solution:
     def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
         def lcm(x, y):
