@@ -5,7 +5,7 @@
 | Platform | GeeksForGeeks |
 | Language | python3 |
 | URL | [https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1](https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1) |
-| Submitted | 2026-12-01T08:44:31.210Z |
+| Submitted | 2026-12-01T08:44:34.787Z |
 
 
 ## Problem Statement
@@ -27,14 +27,11 @@ class Solution:
                         return True
                 elif neighbor != parent:
                     return True
-
             return False
-
         for i in range(n):
             if not visited[i]:
                 if dfs(i, -1):
                     return True
-
         return False
 ```
 

@@ -10,12 +10,9 @@ class Solution:
                         return True
                 elif neighbor != parent:
                     return True
-
             return False
-
         for i in range(n):
             if not visited[i]:
                 if dfs(i, -1):
                     return True
-
         return False
