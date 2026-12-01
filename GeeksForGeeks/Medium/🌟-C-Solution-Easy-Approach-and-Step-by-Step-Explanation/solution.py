@@ -2,10 +2,8 @@ class Solution:
     def isCycle(self, adj: list) -> bool:
         n = len(adj)
         visited = [False] * n
-
         def dfs(node, parent):
             visited[node] = True
-
             for neighbor in adj[node]:
                 if not visited[neighbor]:
                     if dfs(neighbor, node):

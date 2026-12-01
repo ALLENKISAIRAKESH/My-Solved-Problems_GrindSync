@@ -5,7 +5,7 @@
 | Platform | GeeksForGeeks |
 | Language | python3 |
 | URL | [https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1](https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1) |
-| Submitted | 2026-12-01T08:44:27.267Z |
+| Submitted | 2026-12-01T08:44:31.210Z |
 
 
 ## Problem Statement
@@ -19,10 +19,8 @@ class Solution:
     def isCycle(self, adj: list) -> bool:
         n = len(adj)
         visited = [False] * n
-
         def dfs(node, parent):
             visited[node] = True
-
             for neighbor in adj[node]:
                 if not visited[neighbor]:
                     if dfs(neighbor, node):
