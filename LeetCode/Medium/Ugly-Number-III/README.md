@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/ugly-number-iii/](https://leetcode.com/problems/ugly-number-iii/) |
-| Submitted | 2026-12-01T08:43:45.219Z |
+| Submitted | 2026-12-01T08:43:50.910Z |
 
 
 ## Problem Statement
@@ -60,12 +60,10 @@ class Solution:
         left, right = 1, 2 * 10**9
         while left < right:
             mid = (left + right) // 2
-
             if count(mid) >= n:
                 right = mid
             else:
                 left = mid + 1
-
         return left
 ```
 
