@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/smallest-string-with-swaps/](https://leetcode.com/problems/smallest-string-with-swaps/) |
-| Submitted | 2026-12-02T15:57:27.027Z |
+| Submitted | 2026-12-02T16:00:05.311Z |
 
 
 ## Problem Statement
@@ -60,6 +60,39 @@ Constraints:
 ```original
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
+        n = len(s)
+        parent = list(range(n))
+
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            return parent[x]
+
+        def union(a, b):
+            pa = find(a)
+            pb = find(b)
+            if pa != pb:
+                parent[pa] = pb
+
+        for a, b in pairs:
+            union(a, b)
+
+        groups = {}
+
+        for i in range(n):
+            root = find(i)
+            groups.setdefault(root, []).append(s[i])
+
+        for root in groups:
+            groups[root].sort(reverse=True)
+
+        result = []
+
+        for i in range(n):
+            root = find(i)
+            result.append(groups[root].pop())
+
+        return ''.join(result)
 ```
 
 ---
