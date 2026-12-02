@@ -1,18 +1,22 @@
 class Solution:
-    def isCycle(self, adj: list) -> bool:
+    def isBipartite(self, adj: list[list[int]]) -> bool:
         n = len(adj)
-        visited = [False] * n
-        def dfs(node, parent):
-            visited[node] = True
-            for neighbor in adj[node]:
-                if not visited[neighbor]:
-                    if dfs(neighbor, node):
-                        return True
-                elif neighbor != parent:
-                    return True
-            return False
+        color = [-1] * n
+
         for i in range(n):
-            if not visited[i]:
-                if dfs(i, -1):
-                    return True
-        return False
+            if color[i] == -1:
+                queue = [i]
+                color[i] = 0
+
+                while queue:
+                    node = queue.pop(0)
+
+                    for nei in adj[node]:
+                        if color[nei] == -1:
+                            color[nei] = 1 - color[node]
+                            queue.append(nei)
+
+                        elif color[nei] == color[node]:
+                            return False
+
+        return True
