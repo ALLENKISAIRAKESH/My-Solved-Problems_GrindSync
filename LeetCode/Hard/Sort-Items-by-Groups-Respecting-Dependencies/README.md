@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) |
-| Submitted | 2026-12-03T16:52:59.790Z |
+| Submitted | 2026-12-03T16:53:04.456Z |
 
 
 ## Problem Statement
@@ -53,8 +53,6 @@ Constraints:
 ## Solution
 
 ```original
-from collections import defaultdict, deque
-
 class Solution:
     def sortItems(self, n: int, m: int, group: list[int], beforeItems: list[list[int]]) -> list[int]:
 
