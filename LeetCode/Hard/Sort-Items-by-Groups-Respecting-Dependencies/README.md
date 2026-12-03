@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) |
-| Submitted | 2026-12-03T16:53:07.982Z |
+| Submitted | 2026-12-03T16:53:15.263Z |
 
 
 ## Problem Statement
@@ -63,29 +63,22 @@ class Solution:
         itemGraph = defaultdict(list)
         groupIndegree = [0] * m
         itemIndegree = [0] * n
-
         for i in range(n):
             for prev in beforeItems[i]:
                 itemGraph[prev].append(i)
                 itemIndegree[i] += 1
-
                 if group[prev] != group[i]:
                     groupGraph[group[prev]].append(group[i])
                     groupIndegree[group[i]] += 1
-
         def topoSort(graph, indegree, size):
             q = deque()
-
             for i in range(size):
                 if indegree[i] == 0:
                     q.append(i)
-
             result = []
-
             while q:
                 node = q.popleft()
                 result.append(node)
-
                 for nei in graph[node]:
                     indegree[nei] -= 1
                     if indegree[nei] == 0:
