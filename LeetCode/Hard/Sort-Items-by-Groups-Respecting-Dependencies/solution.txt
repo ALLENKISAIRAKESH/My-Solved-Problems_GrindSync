@@ -35,15 +35,10 @@ class Solution:
         sortedItems = topoSort(itemGraph, itemIndegree, n)
         if not sortedItems:
             return []
-
         groupItems = defaultdict(list)
-
         for item in sortedItems:
             groupItems[group[item]].append(item)
-
         result = []
-
         for g in sortedGroups:
             result.extend(groupItems[g])
-
         return result
