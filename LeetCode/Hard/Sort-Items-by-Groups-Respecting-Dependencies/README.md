@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) |
-| Submitted | 2026-12-03T16:52:17.918Z |
+| Submitted | 2026-12-03T16:52:59.790Z |
 
 
 ## Problem Statement
@@ -53,8 +53,72 @@ Constraints:
 ## Solution
 
 ```original
+from collections import defaultdict, deque
+
 class Solution:
     def sortItems(self, n: int, m: int, group: list[int], beforeItems: list[list[int]]) -> list[int]:
+
+        for i in range(n):
+            if group[i] == -1:
+                group[i] = m
+                m += 1
+
+        groupGraph = defaultdict(list)
+        itemGraph = defaultdict(list)
+
+        groupIndegree = [0] * m
+        itemIndegree = [0] * n
+
+        for i in range(n):
+            for prev in beforeItems[i]:
+                itemGraph[prev].append(i)
+                itemIndegree[i] += 1
+
+                if group[prev] != group[i]:
+                    groupGraph[group[prev]].append(group[i])
+                    groupIndegree[group[i]] += 1
+
+        def topoSort(graph, indegree, size):
+            q = deque()
+
+            for i in range(size):
+                if indegree[i] == 0:
+                    q.append(i)
+
+            result = []
+
+            while q:
+                node = q.popleft()
+                result.append(node)
+
+                for nei in graph[node]:
+                    indegree[nei] -= 1
+                    if indegree[nei] == 0:
+                        q.append(nei)
+
+            return result if len(result) == size else []
+
+        sortedGroups = topoSort(groupGraph, groupIndegree, m)
+
+        if not sortedGroups:
+            return []
+
+        sortedItems = topoSort(itemGraph, itemIndegree, n)
+
+        if not sortedItems:
+            return []
+
+        groupItems = defaultdict(list)
+
+        for item in sortedItems:
+            groupItems[group[item]].append(item)
+
+        result = []
+
+        for g in sortedGroups:
+            result.extend(groupItems[g])
+
+        return result
 ```
 
 ---
