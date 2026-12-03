@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) |
-| Submitted | 2026-12-03T16:53:04.456Z |
+| Submitted | 2026-12-03T16:53:07.982Z |
 
 
 ## Problem Statement
@@ -55,15 +55,12 @@ Constraints:
 ```original
 class Solution:
     def sortItems(self, n: int, m: int, group: list[int], beforeItems: list[list[int]]) -> list[int]:
-
         for i in range(n):
             if group[i] == -1:
                 group[i] = m
                 m += 1
-
         groupGraph = defaultdict(list)
         itemGraph = defaultdict(list)
-
         groupIndegree = [0] * m
         itemIndegree = [0] * n
 

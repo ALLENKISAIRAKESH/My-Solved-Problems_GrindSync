@@ -1,14 +1,11 @@
 class Solution:
     def sortItems(self, n: int, m: int, group: list[int], beforeItems: list[list[int]]) -> list[int]:
-
         for i in range(n):
             if group[i] == -1:
                 group[i] = m
                 m += 1
-
         groupGraph = defaultdict(list)
         itemGraph = defaultdict(list)
-
         groupIndegree = [0] * m
         itemIndegree = [0] * n
 
