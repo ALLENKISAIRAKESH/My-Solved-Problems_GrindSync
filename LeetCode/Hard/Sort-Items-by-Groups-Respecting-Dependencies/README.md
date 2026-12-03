@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) |
-| Submitted | 2026-12-03T16:53:15.263Z |
+| Submitted | 2026-12-03T16:53:21.018Z |
 
 
 ## Problem Statement
@@ -83,16 +83,11 @@ class Solution:
                     indegree[nei] -= 1
                     if indegree[nei] == 0:
                         q.append(nei)
-
             return result if len(result) == size else []
-
         sortedGroups = topoSort(groupGraph, groupIndegree, m)
-
         if not sortedGroups:
             return []
-
         sortedItems = topoSort(itemGraph, itemIndegree, n)
-
         if not sortedItems:
             return []
 

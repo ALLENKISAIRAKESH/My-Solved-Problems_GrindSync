@@ -28,16 +28,11 @@ class Solution:
                     indegree[nei] -= 1
                     if indegree[nei] == 0:
                         q.append(nei)
-
             return result if len(result) == size else []
-
         sortedGroups = topoSort(groupGraph, groupIndegree, m)
-
         if not sortedGroups:
             return []
-
         sortedItems = topoSort(itemGraph, itemIndegree, n)
-
         if not sortedItems:
             return []
 
