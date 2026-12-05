@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/first-matching-character-from-both-ends/](https://leetcode.com/problems/first-matching-character-from-both-ends/) |
-| Submitted | 2026-12-05T15:57:19.723Z |
+| Submitted | 2026-12-05T16:00:36.126Z |
 
 
 ## Problem Statement
@@ -72,6 +72,13 @@ Constraints:
 ```original
 class Solution:
     def firstMatchingIndex(self, s: str) -> int:
+        n = len(s)
+
+        for i in range(n):
+            if s[i] == s[n - i - 1]:
+                return i
+
+        return -1
 ```
 
 ---
