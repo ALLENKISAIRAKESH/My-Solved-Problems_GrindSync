@@ -1,20 +1,31 @@
 class Solution:
-    def graphColoring(self, adj, m):
+    def countSCC(self, adj):
         n = len(adj)
-        color = [0] * n
-        def isSafe(node, c):
+        visited = [False] * n
+        stack = []
+        def dfs(node):
+            visited[node] = True
             for nei in adj[node]:
-                if color[nei] == c:
-                    return False
-            return True
-        def solve(node):
-            if node == n:
-                return True
-            for c in range(1, m + 1):
-                if isSafe(node, c):
-                    color[node] = c
-                    if solve(node + 1):
-                        return True
-                    color[node] = 0
-            return False
-        return solve(0)
+                if not visited[nei]:
+                    dfs(nei)
+            stack.append(node)
+        def dfs2(node, graph):
+            visited[node] = True
+            for nei in graph[node]:
+                if not visited[nei]:
+                    dfs2(nei, graph)
+        for i in range(n):
+            if not visited[i]:
+                dfs(i)
+        rev = [[] for _ in range(n)]
+        for u in range(n):
+            for v in adj[u]:
+                rev[v].append(u)
+        visited = [False] * n
+        count = 0
+        while stack:
+            node = stack.pop()
+            if not visited[node]:
+                dfs2(node, rev)
+                count += 1
+        return count
