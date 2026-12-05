@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/resulting-string-after-adjacent-removals/](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) |
-| Submitted | 2026-12-05T15:56:06.327Z |
+| Submitted | 2026-12-05T16:01:28.027Z |
 
 
 ## Problem Statement
@@ -83,6 +83,15 @@ Constraints:
 ```original
 class Solution:
     def resultingString(self, s: str) -> str:
+        stack = []
+
+        for ch in s:
+            if stack and (ord(ch) - ord(stack[-1])) % 26 in (1, 25):
+                stack.pop()
+            else:
+                stack.append(ch)
+
+        return ''.join(stack)
 ```
 
 ---
