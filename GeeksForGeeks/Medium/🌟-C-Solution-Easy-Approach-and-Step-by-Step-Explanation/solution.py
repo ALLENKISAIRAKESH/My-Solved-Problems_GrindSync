@@ -1,27 +1,15 @@
 class Solution:
-    def findAncestors(self, adj: list[list[int]]) -> list[list[int]]:
-        from collections import deque
+    def findCheapestCost(self, V: int, edges: list[list[int]], src: int, dst: int, k: int) -> int:
+        dist = [float('inf')] * V
+        dist[src] = 0
 
-        n = len(adj)
-        indegree = [0] * n
-        ancestors = [set() for _ in range(n)]
+        for _ in range(k + 1):
+            temp = dist.copy()
 
-        for u in range(n):
-            for v in adj[u]:
-                indegree[v] += 1
+            for u, v, w in edges:
+                if dist[u] != float('inf'):
+                    temp[v] = min(temp[v], dist[u] + w)
 
-        q = deque(i for i in range(n) if indegree[i] == 0)
+            dist = temp
 
-        while q:
-            u = q.popleft()
-
-            for v in adj[u]:
-                ancestors[v].add(u)
-                ancestors[v].update(ancestors[u])
-
-                indegree[v] -= 1
-
-                if indegree[v] == 0:
-                    q.append(v)
-
-        return [sorted(a) for a in ancestors]
+        return dist[dst] if dist[dst] != float('inf') else -1
