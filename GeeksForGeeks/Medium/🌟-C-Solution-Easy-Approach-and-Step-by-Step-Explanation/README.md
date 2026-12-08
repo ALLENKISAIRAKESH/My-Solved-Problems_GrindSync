@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/shortest-path-with-at-most-k-nodes/1](https://www.geeksforgeeks.org/problems/shortest-path-with-at-most-k-nodes/1) |
-| Submitted | 2026-12-07T15:46:24.848Z |
+| URL | [https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1](https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1) |
+| Submitted | 2026-12-08T14:38:28.168Z |
 
 
 ## Problem Statement
@@ -16,20 +16,21 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def findCheapestCost(self, V: int, edges: list[list[int]], src: int, dst: int, k: int) -> int:
-        dist = [float('inf')] * V
-        dist[src] = 0
-
-        for _ in range(k + 1):
-            temp = dist.copy()
-
-            for u, v, w in edges:
-                if dist[u] != float('inf'):
-                    temp[v] = min(temp[v], dist[u] + w)
-
-            dist = temp
-
-        return dist[dst] if dist[dst] != float('inf') else -1
+    def primMST(self, adj: list[list[list[int]]]) -> int:
+        n = len(adj)
+        visited = [False] * n
+        pq = [(0, 0)]  
+        mst_weight = 0
+        while pq:
+            weight, u = heapq.heappop(pq)
+            if visited[u]:
+                continue
+            visited[u] = True
+            mst_weight += weight
+            for v, w in adj[u]:
+                if not visited[v]:
+                    heapq.heappush(pq, (w, v))
+        return mst_weight
 ```
 
 ---
