@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/minimum-average-difference/](https://leetcode.com/problems/minimum-average-difference/) |
-| Submitted | 2026-12-08T14:36:35.569Z |
+| Submitted | 2026-12-08T14:36:39.951Z |
 
 
 ## Problem Statement
@@ -63,7 +63,6 @@ class Solution:
     def minimumAverageDifference(self, nums: list[int]) -> int:
         n = len(nums)
         total_sum = sum(nums)
-
         left_sum = 0
         min_diff = float('inf')
         ans = 0
