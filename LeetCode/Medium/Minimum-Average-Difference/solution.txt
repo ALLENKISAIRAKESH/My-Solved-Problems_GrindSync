@@ -12,9 +12,7 @@ class Solution:
             right_count = n - i - 1
             right_avg = right_sum // right_count if right_count else 0
             diff = abs(left_avg - right_avg)
-
             if diff < min_diff:
                 min_diff = diff
                 ans = i
-
         return ans

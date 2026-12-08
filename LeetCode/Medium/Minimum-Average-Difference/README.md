@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/minimum-average-difference/](https://leetcode.com/problems/minimum-average-difference/) |
-| Submitted | 2026-12-08T14:36:44.264Z |
+| Submitted | 2026-12-08T14:36:48.337Z |
 
 
 ## Problem Statement
@@ -73,11 +73,9 @@ class Solution:
             right_count = n - i - 1
             right_avg = right_sum // right_count if right_count else 0
             diff = abs(left_avg - right_avg)
-
             if diff < min_diff:
                 min_diff = diff
                 ans = i
-
         return ans
 ```
 
