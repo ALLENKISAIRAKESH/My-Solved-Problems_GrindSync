@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/match-substring-after-replacement/](https://leetcode.com/problems/match-substring-after-replacement/) |
-| Submitted | 2026-12-09T16:00:22.944Z |
+| Submitted | 2026-12-09T16:00:29.934Z |
 
 
 ## Problem Statement
@@ -70,20 +70,16 @@ class Solution:
                 mp[old] = set()
             mp[old].add(new)
         n = len(s)
-        m = len(sub
-
+        m = len(sub)
         for i in range(n - m + 1):
             match = True
-
             for j in range(m):
                 if s[i + j] != sub[j]:
                     if sub[j] not in mp or s[i + j] not in mp[sub[j]]:
                         match = False
                         break
-
             if match:
                 return True
-
         return False
 ```
 
