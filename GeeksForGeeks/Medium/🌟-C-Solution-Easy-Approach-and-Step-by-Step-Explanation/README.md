@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/minimum-weight-cycle/1](https://www.geeksforgeeks.org/problems/minimum-weight-cycle/1) |
-| Submitted | 2026-12-09T16:06:18.347Z |
+| URL | [https://www.geeksforgeeks.org/problems/shortest-cycle/1](https://www.geeksforgeeks.org/problems/shortest-cycle/1) |
+| Submitted | 2026-12-10T13:02:39.263Z |
 
 
 ## Problem Statement
@@ -16,36 +16,24 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def findMinCycle(self, adj: list[list[list[int]]]) -> int:
+    def shortCycle(self, adj: list[list[int]]) -> int:
         n = len(adj)
-        INF = float('inf')
-        ans = INF
-        edges = []
-        for u in range(n):
-            for v, w in adj[u]:
-                if u < v:
-                    edges.append((u, v, w))
-        for src, dest, weight in edges:
-            dist = [INF] * n
+        ans = float('inf')
+        for src in range(n):
+            dist = [-1] * n
+            parent = [-1] * n
+            q = deque([src])
             dist[src] = 0
-            pq = [(0, src)]
-            while pq:
-                d, u = heapq.heappop(pq)
-                if d > dist[u]:
-                    continue
-                if u == dest:
-                    break
-                for v, w in adj[u]:
-                    if (u == src and v == dest and w == weight) or \
-                       (u == dest and v == src and w == weight):
-                        continue
-                    new_dist = d + w
-                    if new_dist < dist[v]:
-                        dist[v] = new_dist
-                        heapq.heappush(pq, (new_dist, v))
-            if dist[dest] != INF:
-                ans = min(ans, weight + dist[dest])
-        return ans
+            while q:
+                u = q.popleft()
+                for v in adj[u]:
+                    if dist[v] == -1:
+                        dist[v] = dist[u] + 1
+                        parent[v] = u
+                        q.append(v)
+                    elif parent[u] != v:
+                        ans = min(ans, dist[u] + dist[v] + 1)
+        return ans if ans != float('inf') else -1
 ```
 
 ---
