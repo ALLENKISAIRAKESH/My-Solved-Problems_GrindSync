@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/replace-elements-in-an-array/](https://leetcode.com/problems/replace-elements-in-an-array/) |
-| Submitted | 2026-12-10T13:01:27.017Z |
+| Submitted | 2026-12-10T13:01:32.543Z |
 
 
 ## Problem Statement
@@ -64,18 +64,13 @@ Constraints:
 class Solution:
     def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
         pos = {}
-
         for i, num in enumerate(nums):
             pos[num] = i
-
         for old, new in operations:
             idx = pos[old]
-
             nums[idx] = new
-
             pos[new] = idx
             del pos[old]
-
         return nums
 ```
 
