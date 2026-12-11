@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/subsequence-after-one-replacement/](https://leetcode.com/problems/subsequence-after-one-replacement/) |
-| Submitted | 2026-12-11T14:35:15.579Z |
+| Submitted | 2026-12-11T14:35:21.783Z |
 
 
 ## Problem Statement
@@ -74,12 +74,9 @@ class Solution:
             while j >= 0 and t[j] != s[i]:
                 j -= 1
             right[i] = j
-
-        # Try replacing each character in s
         for i in range(n):
             if left[i] < right[i + 1]:
                 return True
-
         return False
 ```
 
