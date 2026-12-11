@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/shortest-cycle/1](https://www.geeksforgeeks.org/problems/shortest-cycle/1) |
-| Submitted | 2026-12-10T13:02:39.263Z |
+| URL | [https://www.geeksforgeeks.org/problems/diameter-of-a-graph/1](https://www.geeksforgeeks.org/problems/diameter-of-a-graph/1) |
+| Submitted | 2026-12-11T14:40:23.196Z |
 
 
 ## Problem Statement
@@ -16,24 +16,27 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def shortCycle(self, adj: list[list[int]]) -> int:
+    def diameter(self, adj: list) -> int:
         n = len(adj)
-        ans = float('inf')
-        for src in range(n):
-            dist = [-1] * n
-            parent = [-1] * n
-            q = deque([src])
-            dist[src] = 0
-            while q:
-                u = q.popleft()
-                for v in adj[u]:
-                    if dist[v] == -1:
-                        dist[v] = dist[u] + 1
-                        parent[v] = u
-                        q.append(v)
-                    elif parent[u] != v:
-                        ans = min(ans, dist[u] + dist[v] + 1)
-        return ans if ans != float('inf') else -1
+        def dfs(start):
+            visited = [False] * n
+            stack = [(start, 0)]
+            visited[start] = True
+            farthest = start
+            max_dist = 0
+            while stack:
+                node, dist = stack.pop()
+                if dist > max_dist:
+                    max_dist = dist
+                    farthest = node
+                for nei in adj[node]:
+                    if not visited[nei]:
+                        visited[nei] = True
+                        stack.append((nei, dist + 1))
+            return farthest, max_dist
+        node, _ = dfs(0)
+        _, ans = dfs(node)
+        return ans
 ```
 
 ---
