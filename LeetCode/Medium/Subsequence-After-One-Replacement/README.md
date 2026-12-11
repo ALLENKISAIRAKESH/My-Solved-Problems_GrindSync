@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/subsequence-after-one-replacement/](https://leetcode.com/problems/subsequence-after-one-replacement/) |
-| Submitted | 2026-12-11T14:34:58.525Z |
+| Submitted | 2026-12-11T14:35:15.579Z |
 
 
 ## Problem Statement
@@ -60,6 +60,27 @@ Constraints:
 ```original
 class Solution:
     def canMakeSubsequence(self, s: str, t: str) -> bool:
+        n, m = len(s), len(t)
+        left = [0] * (n + 1)
+        right = [0] * (n + 1)
+        for i in range(n):
+            j = left[i]
+            while j < m and t[j] != s[i]:
+                j += 1
+            left[i + 1] = j + 1
+        right[n] = m
+        for i in range(n - 1, -1, -1):
+            j = right[i + 1] - 1
+            while j >= 0 and t[j] != s[i]:
+                j -= 1
+            right[i] = j
+
+        # Try replacing each character in s
+        for i in range(n):
+            if left[i] < right[i + 1]:
+                return True
+
+        return False
 ```
 
 ---
