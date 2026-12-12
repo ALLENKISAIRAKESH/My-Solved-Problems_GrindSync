@@ -14,11 +14,8 @@ class Solution:
             remaining -= size
             for _ in range(size):
                 node = q.popleft()
-
                 for neighbor in adj[node]:
                     degree[neighbor] -= 1
-
                     if degree[neighbor] == 1:
                         q.append(neighbor)
-
         return list(q)

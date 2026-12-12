@@ -5,7 +5,7 @@
 | Platform | GeeksForGeeks |
 | Language | python3 |
 | URL | [https://www.geeksforgeeks.org/problems/minimum-height-roots/1](https://www.geeksforgeeks.org/problems/minimum-height-roots/1) |
-| Submitted | 2026-12-12T16:35:33.892Z |
+| Submitted | 2026-12-12T16:35:39.743Z |
 
 
 ## Problem Statement
@@ -31,13 +31,10 @@ class Solution:
             remaining -= size
             for _ in range(size):
                 node = q.popleft()
-
                 for neighbor in adj[node]:
                     degree[neighbor] -= 1
-
                     if degree[neighbor] == 1:
                         q.append(neighbor)
-
         return list(q)
 ```
 
