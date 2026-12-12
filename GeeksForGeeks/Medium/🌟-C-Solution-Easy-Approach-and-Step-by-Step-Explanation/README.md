@@ -5,7 +5,7 @@
 | Platform | GeeksForGeeks |
 | Language | python3 |
 | URL | [https://www.geeksforgeeks.org/problems/minimum-height-roots/1](https://www.geeksforgeeks.org/problems/minimum-height-roots/1) |
-| Submitted | 2026-12-12T16:35:21.513Z |
+| Submitted | 2026-12-12T16:35:25.284Z |
 
 
 ## Problem Statement
@@ -15,8 +15,6 @@ MenuBack to Explore Page
 ## Solution
 
 ```python
-from collections import deque
-
 class Solution:
     def minHeightRoot(self, adj: list[list[int]]) -> list[int]:
         n = len(adj)

@@ -1,5 +1,3 @@
-from collections import deque
-
 class Solution:
     def minHeightRoot(self, adj: list[list[int]]) -> list[int]:
         n = len(adj)
