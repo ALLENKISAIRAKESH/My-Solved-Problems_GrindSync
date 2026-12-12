@@ -5,7 +5,7 @@
 | Platform | GeeksForGeeks |
 | Language | python3 |
 | URL | [https://www.geeksforgeeks.org/problems/minimum-height-roots/1](https://www.geeksforgeeks.org/problems/minimum-height-roots/1) |
-| Submitted | 2026-12-12T16:35:25.284Z |
+| Submitted | 2026-12-12T16:35:29.778Z |
 
 
 ## Problem Statement
@@ -18,14 +18,10 @@ MenuBack to Explore Page
 class Solution:
     def minHeightRoot(self, adj: list[list[int]]) -> list[int]:
         n = len(adj)
-
         if n <= 2:
             return list(range(n))
-
         degree = [len(adj[i]) for i in range(n)]
         q = deque()
-
-        # Add all leaf nodes
         for i in range(n):
             if degree[i] == 1:
                 q.append(i)
