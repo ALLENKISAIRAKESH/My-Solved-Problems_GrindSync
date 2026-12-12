@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/](https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/) |
-| Submitted | 2026-12-12T16:34:23.268Z |
+| Submitted | 2026-12-12T16:34:26.500Z |
 
 
 ## Problem Statement
@@ -82,7 +82,6 @@ class Solution:
                 first = x
             elif x > second:
                 second = x
-
         return first * second * 100000
 ```
 

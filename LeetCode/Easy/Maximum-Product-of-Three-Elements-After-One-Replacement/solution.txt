@@ -9,5 +9,4 @@ class Solution:
                 first = x
             elif x > second:
                 second = x
-
         return first * second * 100000
