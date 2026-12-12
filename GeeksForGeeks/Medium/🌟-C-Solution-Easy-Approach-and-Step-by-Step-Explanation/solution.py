@@ -8,14 +8,10 @@ class Solution:
         for i in range(n):
             if degree[i] == 1:
                 q.append(i)
-
         remaining = n
-
-        # Remove leaves layer by layer
         while remaining > 2:
             size = len(q)
             remaining -= size
-
             for _ in range(size):
                 node = q.popleft()
 
