@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/](https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/) |
-| Submitted | 2026-12-12T16:34:19.662Z |
+| Submitted | 2026-12-12T16:34:23.268Z |
 
 
 ## Problem Statement
@@ -75,10 +75,8 @@ class Solution:
     def maxProduct(self, nums: List[int]) -> int:
         first = 0
         second = 0
-
         for num in nums:
             x = abs(num)
-
             if x >= first:
                 second = first
                 first = x
