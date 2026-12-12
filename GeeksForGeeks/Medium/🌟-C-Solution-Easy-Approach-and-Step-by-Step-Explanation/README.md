@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/diameter-of-a-graph/1](https://www.geeksforgeeks.org/problems/diameter-of-a-graph/1) |
-| Submitted | 2026-12-11T14:40:23.196Z |
+| URL | [https://www.geeksforgeeks.org/problems/minimum-height-roots/1](https://www.geeksforgeeks.org/problems/minimum-height-roots/1) |
+| Submitted | 2026-12-12T16:35:21.513Z |
 
 
 ## Problem Statement
@@ -15,28 +15,40 @@ MenuBack to Explore Page
 ## Solution
 
 ```python
+from collections import deque
+
 class Solution:
-    def diameter(self, adj: list) -> int:
+    def minHeightRoot(self, adj: list[list[int]]) -> list[int]:
         n = len(adj)
-        def dfs(start):
-            visited = [False] * n
-            stack = [(start, 0)]
-            visited[start] = True
-            farthest = start
-            max_dist = 0
-            while stack:
-                node, dist = stack.pop()
-                if dist > max_dist:
-                    max_dist = dist
-                    farthest = node
-                for nei in adj[node]:
-                    if not visited[nei]:
-                        visited[nei] = True
-                        stack.append((nei, dist + 1))
-            return farthest, max_dist
-        node, _ = dfs(0)
-        _, ans = dfs(node)
-        return ans
+
+        if n <= 2:
+            return list(range(n))
+
+        degree = [len(adj[i]) for i in range(n)]
+        q = deque()
+
+        # Add all leaf nodes
+        for i in range(n):
+            if degree[i] == 1:
+                q.append(i)
+
+        remaining = n
+
+        # Remove leaves layer by layer
+        while remaining > 2:
+            size = len(q)
+            remaining -= size
+
+            for _ in range(size):
+                node = q.popleft()
+
+                for neighbor in adj[node]:
+                    degree[neighbor] -= 1
+
+                    if degree[neighbor] == 1:
+                        q.append(neighbor)
+
+        return list(q)
 ```
 
 ---
