@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/replace-all-digits-with-characters/](https://leetcode.com/problems/replace-all-digits-with-characters/) |
-| Submitted | 2026-12-13T14:54:28.206Z |
+| Submitted | 2026-12-13T14:54:48.600Z |
 
 
 ## Problem Statement
@@ -58,6 +58,10 @@ Constraints:
 ```original
 class Solution:
     def replaceDigits(self, s: str) -> str:
+        res = list(s)
+        for i in range(1, len(res), 2):
+            res[i] = chr(ord(res[i - 1]) + int(res[i]))
+        return "".join(res)
 ```
 
 ---
