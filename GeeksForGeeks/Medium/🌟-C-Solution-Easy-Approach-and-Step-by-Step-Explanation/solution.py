@@ -1,21 +1,29 @@
 class Solution:
-    def minHeightRoot(self, adj: list[list[int]]) -> list[int]:
+    def longestCycle(self, adj: list[list[int]]) -> int:
         n = len(adj)
-        if n <= 2:
-            return list(range(n))
-        degree = [len(adj[i]) for i in range(n)]
-        q = deque()
-        for i in range(n):
-            if degree[i] == 1:
-                q.append(i)
-        remaining = n
-        while remaining > 2:
-            size = len(q)
-            remaining -= size
-            for _ in range(size):
-                node = q.popleft()
-                for neighbor in adj[node]:
-                    degree[neighbor] -= 1
-                    if degree[neighbor] == 1:
-                        q.append(neighbor)
-        return list(q)
+        visited = [False] * n
+        ans = -1
+
+        for start in range(n):
+            if visited[start]:
+                continue
+
+            step_index = {}
+            curr = start
+            step = 0
+
+            while curr != -1 and not visited[curr]:
+                step_index[curr] = step
+                step += 1
+                nxt = adj[curr][0] if adj[curr] else -1
+
+                if nxt != -1 and nxt in step_index:
+                    ans = max(ans, step - step_index[nxt])
+                    break
+
+                curr = nxt
+
+            for node in step_index:
+                visited[node] = True
+
+        return ans
