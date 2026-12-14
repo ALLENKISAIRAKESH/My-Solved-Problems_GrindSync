@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/count-fertile-pyramids-in-a-land/](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/) |
-| Submitted | 2026-12-14T13:04:10.591Z |
+| Submitted | 2026-12-14T13:04:15.208Z |
 
 
 ## Problem Statement
@@ -74,11 +74,9 @@ Constraints:
 class Solution:
     def countPyramids(self, grid: list[list[int]]) -> int:
         m, n = len(grid), len(grid[0])
-
         def count(grid):
             dp = [[0] * n for _ in range(m)]
             ans = 0
-
             for i in range(m):
                 for j in range(n):
                     if grid[i][j] == 0:
