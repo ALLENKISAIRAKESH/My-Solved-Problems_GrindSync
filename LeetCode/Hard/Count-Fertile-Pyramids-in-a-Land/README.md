@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/count-fertile-pyramids-in-a-land/](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/) |
-| Submitted | 2026-12-14T13:04:15.208Z |
+| Submitted | 2026-12-14T13:04:20.152Z |
 
 
 ## Problem Statement
@@ -81,7 +81,6 @@ class Solution:
                 for j in range(n):
                     if grid[i][j] == 0:
                         continue
-
                     if i == 0 or j == 0 or j == n - 1:
                         dp[i][j] = 1
                     else:
@@ -90,11 +89,8 @@ class Solution:
                             dp[i - 1][j],
                             dp[i - 1][j + 1]
                         )
-
                     ans += dp[i][j] - 1
-
             return ans
-
         return count(grid) + count(grid[::-1])
 ```
 
