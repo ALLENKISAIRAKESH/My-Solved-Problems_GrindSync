@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/find-all-groups-of-farmland/](https://leetcode.com/problems/find-all-groups-of-farmland/) |
-| Submitted | 2026-12-15T12:57:21.564Z |
+| Submitted | 2026-12-15T12:57:24.675Z |
 
 
 ## Problem Statement
@@ -74,7 +74,6 @@ class Solution:
                     for x in range(i, r + 1):
                         for y in range(j, c + 1):
                             land[x][y] = 0
-
         return ans
 ```
 

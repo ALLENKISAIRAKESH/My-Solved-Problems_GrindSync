@@ -14,5 +14,4 @@ class Solution:
                     for x in range(i, r + 1):
                         for y in range(j, c + 1):
                             land[x][y] = 0
-
         return ans
