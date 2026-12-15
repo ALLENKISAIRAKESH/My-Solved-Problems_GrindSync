@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/find-all-groups-of-farmland/](https://leetcode.com/problems/find-all-groups-of-farmland/) |
-| Submitted | 2026-12-15T12:55:18.603Z |
+| Submitted | 2026-12-15T12:56:33.829Z |
 
 
 ## Problem Statement
@@ -60,6 +60,24 @@ Constraints:
 ```original
 class Solution:
     def findFarmland(self, land: list[list[int]]) -> list[list[int]]:
+        m, n = len(land), len(land[0])
+        ans = []
+
+        for i in range(m):
+            for j in range(n):
+                if land[i][j] == 1:
+                    r, c = i, j
+
+                    # Find bottom-right corner
+                    while r + 1 < m and land[r + 1][j] == 1:
+                        r += 1
+
+                    while c + 1 < n and land[i][c + 1] == 1:
+                        c += 1
+
+                    ans.append([i, j, r, c])
+
+        return ans
 ```
 
 ---
