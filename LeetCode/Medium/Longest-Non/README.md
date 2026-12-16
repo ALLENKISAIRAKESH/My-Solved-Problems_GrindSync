@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/](https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/) |
-| Submitted | 2026-12-16T17:32:55.846Z |
+| Submitted | 2026-12-16T17:33:02.747Z |
 
 
 ## Problem Statement
@@ -71,13 +71,10 @@ class Solution:
         for i in range(n):
             l = left[i - 1] if i > 0 else 0
             r = right[i + 1] if i < n - 1 else 0
-
             ans = max(ans, l + 1, r + 1)
-
             if i > 0 and i < n - 1:
                 if nums[i - 1] <= nums[i + 1]:
                     ans = max(ans, l + 1 + r)
-
         return min(ans, n)
 ```
 
