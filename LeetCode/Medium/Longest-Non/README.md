@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/](https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/) |
-| Submitted | 2026-12-16T17:32:45.675Z |
+| Submitted | 2026-12-16T17:32:51.294Z |
 
 
 ## Problem Statement
@@ -59,11 +59,8 @@ Constraints:
 class Solution:
     def longestSubarray(self, nums: List[int]) -> int:
         n = len(nums)
-
         left = [1] * n
         right = [1] * n
-
-        # Longest non-decreasing subarray ending at i
         for i in range(1, n):
             if nums[i] >= nums[i - 1]:
                 left[i] = left[i - 1] + 1
