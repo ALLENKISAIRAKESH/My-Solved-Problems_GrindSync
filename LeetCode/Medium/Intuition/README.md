@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) |
-| Submitted | 2026-12-17T16:16:55.805Z |
+| Submitted | 2026-12-17T16:17:01.722Z |
 
 
 ## Problem Statement
@@ -79,15 +79,10 @@ class Solution:
                 suf[i] = [suf[i + 1][0] + 1, d]
             else:
                 suf[i] = [2, d]
-
-        # One replacement can always extend the best subarray by 1
         if ans < n:
             ans += 1
-
-        # Try replacing each interior element
         for i in range(1, n - 1):
             diff = nums[i + 1] - nums[i - 1]
-
             # Replacement must be an integer
             if diff % 2 != 0:
                 continue
