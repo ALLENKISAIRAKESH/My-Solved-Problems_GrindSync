@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) |
-| Submitted | 2026-12-17T16:07:14.262Z |
+| Submitted | 2026-12-17T16:07:21.058Z |
 
 
 ## Problem Statement
@@ -75,9 +75,7 @@ class Solution:
                     if nums[left + 1] != nums[left] + d:
                         changes -= 1
                     left += 1
-
                 ans = max(ans, right - left + 1)
-
         return ans
 ```
 

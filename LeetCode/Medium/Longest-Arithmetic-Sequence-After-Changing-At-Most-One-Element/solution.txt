@@ -13,7 +13,5 @@ class Solution:
                     if nums[left + 1] != nums[left] + d:
                         changes -= 1
                     left += 1
-
                 ans = max(ans, right - left + 1)
-
         return ans
