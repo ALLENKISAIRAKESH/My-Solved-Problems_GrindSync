@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) |
-| Submitted | 2026-12-17T16:17:08.775Z |
+| Submitted | 2026-12-17T16:17:14.370Z |
 
 
 ## Problem Statement
@@ -90,12 +90,8 @@ class Solution:
             right_len, right_diff = suf[i + 1]
             if left_diff == d:
                 ans = max(ans, left_len + 2)
-
-            # Extend from the right
             if right_diff == d:
                 ans = max(ans, right_len + 2)
-
-            # Connect both sides
             if left_diff == d and right_diff == d:
                 ans = max(ans, left_len + right_len + 1)
 
