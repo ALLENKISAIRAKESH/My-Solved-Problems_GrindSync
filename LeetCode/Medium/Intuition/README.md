@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) |
-| Submitted | 2026-12-17T16:17:01.722Z |
+| Submitted | 2026-12-17T16:17:08.775Z |
 
 
 ## Problem Statement
@@ -83,16 +83,11 @@ class Solution:
             ans += 1
         for i in range(1, n - 1):
             diff = nums[i + 1] - nums[i - 1]
-            # Replacement must be an integer
             if diff % 2 != 0:
                 continue
-
             d = diff // 2
-
             left_len, left_diff = pre[i - 1]
             right_len, right_diff = suf[i + 1]
-
-            # Extend from the left
             if left_diff == d:
                 ans = max(ans, left_len + 2)
 
