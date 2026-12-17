@@ -32,5 +32,4 @@ class Solution:
                 ans = max(ans, right_len + 2)
             if left_diff == d and right_diff == d:
                 ans = max(ans, left_len + right_len + 1)
-
         return min(ans, n)
