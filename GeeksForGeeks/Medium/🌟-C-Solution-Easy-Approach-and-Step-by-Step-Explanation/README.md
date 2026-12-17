@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/length-of-longest-cycle-in-a-graph/1](https://www.geeksforgeeks.org/problems/length-of-longest-cycle-in-a-graph/1) |
-| Submitted | 2026-12-13T14:55:23.469Z |
+| URL | [https://www.geeksforgeeks.org/problems/is-it-a-tree/1](https://www.geeksforgeeks.org/problems/is-it-a-tree/1) |
+| Submitted | 2026-12-17T16:19:19.512Z |
 
 
 ## Problem Statement
@@ -16,34 +16,30 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def longestCycle(self, adj: list[list[int]]) -> int:
-        n = len(adj)
-        visited = [False] * n
-        ans = -1
-
-        for start in range(n):
-            if visited[start]:
-                continue
-
-            step_index = {}
-            curr = start
-            step = 0
-
-            while curr != -1 and not visited[curr]:
-                step_index[curr] = step
-                step += 1
-                nxt = adj[curr][0] if adj[curr] else -1
-
-                if nxt != -1 and nxt in step_index:
-                    ans = max(ans, step - step_index[nxt])
-                    break
-
-                curr = nxt
-
-            for node in step_index:
-                visited[node] = True
-
-        return ans
+    def isTree(self, V: int, edges: list[list[int]]) -> bool:
+        if len(edges) != V - 1:
+            return False
+        parent = list(range(V))
+        rank = [0] * V
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            return parent[x]
+        def union(u, v):
+            pu = find(u)
+            pv = find(v)
+            if pu == pv:
+                return False
+            if rank[pu] < rank[pv]:
+                pu, pv = pv, pu
+            parent[pv] = pu
+            if rank[pu] == rank[pv]:
+                rank[pu] += 1
+            return True
+        for u, v in edges:
+            if not union(u, v):
+                return False
+        return True
 ```
 
 ---
