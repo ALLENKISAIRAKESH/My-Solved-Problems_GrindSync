@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) |
-| Submitted | 2026-12-17T16:16:40.599Z |
+| Submitted | 2026-12-17T16:16:47.055Z |
 
 
 ## Problem Statement
@@ -60,12 +60,9 @@ Constraints:
 ## Solution
 
 ```original
-from typing import List
-
 class Solution:
     def longestArithmetic(self, nums: List[int]) -> int:
         n = len(nums)
-
         pre = [[1, 0] for _ in range(n)]
         suf = [[1, 0] for _ in range(n)]
 

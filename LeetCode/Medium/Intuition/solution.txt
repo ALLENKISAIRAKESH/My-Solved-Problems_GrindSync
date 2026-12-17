@@ -1,9 +1,6 @@
-from typing import List
-
 class Solution:
     def longestArithmetic(self, nums: List[int]) -> int:
         n = len(nums)
-
         pre = [[1, 0] for _ in range(n)]
         suf = [[1, 0] for _ in range(n)]
 
