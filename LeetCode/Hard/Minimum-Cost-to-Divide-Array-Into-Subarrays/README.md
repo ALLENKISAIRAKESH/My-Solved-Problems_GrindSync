@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/](https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/) |
-| Submitted | 2026-12-18T15:26:52.179Z |
+| Submitted | 2026-12-18T15:27:16.979Z |
 
 
 ## Problem Statement
@@ -72,20 +72,24 @@ Constraints:
 class Solution:
     def minimumCost(self, nums: List[int], cost: List[int], k: int) -> int:
         n = len(nums)
-        pref_nums = [0] * (n + 1)
-        pref_cost = [0] * (n + 1)
+
+        P = [0] * (n + 1)
+        C = [0] * (n + 1)
+
         for i in range(n):
-            pref_nums[i + 1] = pref_nums[i] + nums[i]
-            pref_cost[i + 1] = pref_cost[i] + cost[i]
+            P[i + 1] = P[i] + nums[i]
+            C[i + 1] = C[i] + cost[i]
+
         dp = [float('inf')] * (n + 1)
         dp[0] = 0
+
         for i in range(1, n + 1):
             for j in range(i):
-                sub_cost = pref_cost[i] - pref_cost[j]
                 dp[i] = min(
                     dp[i],
-                    dp[j] + (pref_nums[i] + k) * sub_cost
+                    dp[j] + (P[i] + k) * (C[i] - C[j])
                 )
+
         return dp[n]
 ```
 
