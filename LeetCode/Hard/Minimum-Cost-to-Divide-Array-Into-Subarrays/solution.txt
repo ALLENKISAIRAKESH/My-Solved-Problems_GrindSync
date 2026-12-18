@@ -15,8 +15,4 @@ class Solution:
                     dp[i],
                     dp[j] + (pref_nums[i] + k) * sub_cost
                 )
-
-                # Account for the additional k for each previous partition
-                # through the recurrence below.
-
         return dp[n]

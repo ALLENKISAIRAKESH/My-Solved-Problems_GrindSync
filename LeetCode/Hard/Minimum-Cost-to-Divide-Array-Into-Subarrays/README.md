@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/](https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/) |
-| Submitted | 2026-12-18T15:26:45.870Z |
+| Submitted | 2026-12-18T15:26:52.179Z |
 
 
 ## Problem Statement
@@ -86,10 +86,6 @@ class Solution:
                     dp[i],
                     dp[j] + (pref_nums[i] + k) * sub_cost
                 )
-
-                # Account for the additional k for each previous partition
-                # through the recurrence below.
-
         return dp[n]
 ```
 
