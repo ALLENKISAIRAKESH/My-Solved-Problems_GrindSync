@@ -5,7 +5,7 @@
 | Platform | GeeksForGeeks |
 | Language | python3 |
 | URL | [https://www.geeksforgeeks.org/problems/shortest-path-in-weighted-undirected-graph/1](https://www.geeksforgeeks.org/problems/shortest-path-in-weighted-undirected-graph/1) |
-| Submitted | 2026-12-18T15:30:10.246Z |
+| Submitted | 2026-12-18T15:30:17.114Z |
 
 
 ## Problem Statement
@@ -15,8 +15,6 @@ MenuBack to Explore Page
 ## Solution
 
 ```python
-import heapq
-
 class Solution:
     def shortestPath(self, adj: list[list[list[int]]], src: int, dest: int) -> list[int]:
         n = len(adj)
