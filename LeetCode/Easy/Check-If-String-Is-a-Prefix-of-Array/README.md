@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/) |
-| Submitted | 2026-12-19T15:49:06.024Z |
+| Submitted | 2026-12-19T15:54:47.601Z |
 
 
 ## Problem Statement
@@ -47,6 +47,18 @@ Constraints:
 ```original
 class Solution:
     def isPrefixString(self, s: str, words: list[str]) -> bool:
+        result = ""
+
+        for word in words:
+            result += word
+
+            if result == s:
+                return True
+
+            if len(result) >= len(s):
+                return False
+
+        return False
 ```
 
 ---
