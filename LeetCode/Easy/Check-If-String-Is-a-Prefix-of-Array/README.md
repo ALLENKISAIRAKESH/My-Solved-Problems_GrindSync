@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/) |
-| Submitted | 2026-12-19T15:54:47.601Z |
+| Submitted | 2026-12-19T16:00:12.760Z |
 
 
 ## Problem Statement
@@ -54,9 +54,6 @@ class Solution:
 
             if result == s:
                 return True
-
-            if len(result) >= len(s):
-                return False
 
         return False
 ```
