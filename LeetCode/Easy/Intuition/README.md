@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) |
-| Submitted | 2026-12-21T15:29:31.338Z |
+| Submitted | 2026-12-21T15:29:38.765Z |
 
 
 ## Problem Statement
@@ -107,12 +107,9 @@ class Solution:
                 for k in range(j, min(j + 3, n)):
                     if not s2[k].isdigit():
                         break
-
                     num = num * 10 + int(s2[k])
-
                     if dfs(i, k + 1, diff - num):
                         return True
-
             # Process a letter in s1
             if i < m and s1[i].isalpha():
                 if diff < 0:
@@ -122,7 +119,6 @@ class Solution:
                     if s1[i] == s2[j]:
                         if dfs(i + 1, j + 1, 0):
                             return True
-
             # Process a letter in s2
             if j < n and s2[j].isalpha():
                 if diff > 0:
