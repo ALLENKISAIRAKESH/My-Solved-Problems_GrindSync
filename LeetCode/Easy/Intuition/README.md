@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) |
-| Submitted | 2026-12-21T15:29:04.708Z |
+| Submitted | 2026-12-21T15:29:14.776Z |
 
 
 ## Problem Statement
@@ -82,8 +82,6 @@ Constraints:
 ## Solution
 
 ```original
-from functools import lru_cache
-
 class Solution:
     def possiblyEquals(self, s1: str, s2: str) -> bool:
 
