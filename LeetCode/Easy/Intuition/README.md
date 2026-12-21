@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) |
-| Submitted | 2026-12-21T15:29:23.391Z |
+| Submitted | 2026-12-21T15:29:31.338Z |
 
 
 ## Problem Statement
@@ -90,22 +90,17 @@ class Solution:
             # diff > 0: s1 has extra unmatched characters
             # diff < 0: s2 has extra unmatched characters
             # diff == 0: both are aligned
-
             if i == m and j == n:
                 return diff == 0
-
             # Process a number in s1
             if i < m and s1[i].isdigit():
                 num = 0
                 for k in range(i, min(i + 3, m)):
                     if not s1[k].isdigit():
                         break
-
                     num = num * 10 + int(s1[k])
-
                     if dfs(k + 1, j, diff + num):
                         return True
-
             # Process a number in s2
             if j < n and s2[j].isdigit():
                 num = 0
