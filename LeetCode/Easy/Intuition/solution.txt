@@ -44,7 +44,5 @@ class Solution:
                     if s1[i] == s2[j]:
                         if dfs(i + 1, j + 1, 0):
                             return True
-
             return False
-
         return dfs(0, 0, 0)

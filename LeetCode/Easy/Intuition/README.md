@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) |
-| Submitted | 2026-12-21T15:29:38.765Z |
+| Submitted | 2026-12-21T15:29:45.311Z |
 
 
 ## Problem Statement
@@ -128,9 +128,7 @@ class Solution:
                     if s1[i] == s2[j]:
                         if dfs(i + 1, j + 1, 0):
                             return True
-
             return False
-
         return dfs(0, 0, 0)
 ```
 
