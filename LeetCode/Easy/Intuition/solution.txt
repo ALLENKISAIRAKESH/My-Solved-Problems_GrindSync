@@ -1,8 +1,6 @@
 class Solution:
     def possiblyEquals(self, s1: str, s2: str) -> bool:
-
         m, n = len(s1), len(s2)
-
         @lru_cache(None)
         def dfs(i, j, diff):
             # diff > 0: s1 has extra unmatched characters
