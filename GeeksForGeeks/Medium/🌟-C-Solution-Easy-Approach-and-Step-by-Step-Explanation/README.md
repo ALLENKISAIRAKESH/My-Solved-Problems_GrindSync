@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/minimize-the-heights3351/1](https://www.geeksforgeeks.org/problems/minimize-the-heights3351/1) |
-| Submitted | 2026-12-19T16:07:26.210Z |
+| URL | [https://www.geeksforgeeks.org/problems/total-point-counts-from-intervals/1](https://www.geeksforgeeks.org/problems/total-point-counts-from-intervals/1) |
+| Submitted | 2026-12-22T15:13:12.995Z |
 
 
 ## Problem Statement
@@ -16,25 +16,16 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def getMinDiff(self, arr: list[int], k: int) -> int:
-        n = len(arr)
-
-        if n == 1:
-            return 0
-
-        arr.sort()
-
-        ans = arr[-1] - arr[0]
-
-        for i in range(1, n):
-            if arr[i] - k < 0:
-                continue
-
-            minimum = min(arr[0] + k, arr[i] - k)
-            maximum = max(arr[i - 1] + k, arr[-1] - k)
-
-            ans = min(ans, maximum - minimum)
-
+    def pointCounts(self, n: int, intervals: list[list[int]]) -> list[int]:
+        diff = [0] * (n + 1)
+        for l, r, count in intervals:
+            diff[l] += count
+            diff[r + 1] -= count
+        ans = []
+        curr = 0
+        for i in range(n):
+            curr += diff[i]
+            ans.append(curr)
         return ans
 ```
 
