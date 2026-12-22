@@ -4,5 +4,4 @@ class Solution:
         deletions = 0
         while len(freq) > k:
             deletions += freq.pop(0)
-        
         return deletions
