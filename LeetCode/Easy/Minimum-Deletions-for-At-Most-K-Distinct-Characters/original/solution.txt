@@ -3,5 +3,5 @@ class Solution:
         freq = sorted(Counter(s).values())        
         deletions = 0
         while len(freq) > k:
-            deletions += freq.pop(0)
+            deletions += freq.pop(0)g
         return deletions

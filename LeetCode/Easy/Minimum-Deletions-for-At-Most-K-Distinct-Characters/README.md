@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/](https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/) |
-| Submitted | 2026-12-22T15:12:04.544Z |
+| Submitted | 2026-12-22T15:12:13.297Z |
 
 
 ## Problem Statement
@@ -81,7 +81,7 @@ class Solution:
         freq = sorted(Counter(s).values())        
         deletions = 0
         while len(freq) > k:
-            deletions += freq.pop(0)
+            deletions += freq.pop(0)g
         return deletions
 ```
 
