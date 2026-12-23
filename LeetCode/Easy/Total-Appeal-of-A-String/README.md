@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/total-appeal-of-a-string/](https://leetcode.com/problems/total-appeal-of-a-string/) |
-| Submitted | 2026-12-23T17:27:55.822Z |
+| Submitted | 2026-12-23T17:29:34.320Z |
 
 
 ## Problem Statement
@@ -59,6 +59,19 @@ Constraints:
 ```original
 class Solution:
     def appealSum(self, s: str) -> int:
+        last = [-1] * 26
+        total = 0
+        curr = 0
+
+        for i, ch in enumerate(s):
+            idx = ord(ch) - ord('a')
+
+            curr += i - last[idx]
+            total += curr
+
+            last[idx] = i
+
+        return total
 ```
 
 ---
