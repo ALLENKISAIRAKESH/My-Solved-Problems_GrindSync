@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/total-point-counts-from-intervals/1](https://www.geeksforgeeks.org/problems/total-point-counts-from-intervals/1) |
-| Submitted | 2026-12-22T15:13:12.995Z |
+| URL | [https://www.geeksforgeeks.org/problems/lexicographically-largest-permutation/1](https://www.geeksforgeeks.org/problems/lexicographically-largest-permutation/1) |
+| Submitted | 2026-12-23T17:33:04.519Z |
 
 
 ## Problem Statement
@@ -15,18 +15,18 @@ MenuBack to Explore Page
 ## Solution
 
 ```python
+from collections import deque
 class Solution:
-    def pointCounts(self, n: int, intervals: list[list[int]]) -> list[int]:
-        diff = [0] * (n + 1)
-        for l, r, count in intervals:
-            diff[l] += count
-            diff[r + 1] -= count
-        ans = []
-        curr = 0
-        for i in range(n):
-            curr += diff[i]
-            ans.append(curr)
-        return ans
+    def largestPermutation(self, arr):
+        res = deque()
+
+        for x in arr:
+            if not res or x >= res[0]:
+                res.appendleft(x)
+            else:
+                res.append(x)
+
+        return list(res)
 ```
 
 ---
