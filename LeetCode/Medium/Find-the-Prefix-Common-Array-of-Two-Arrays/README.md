@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/find-the-prefix-common-array-of-two-arrays/](https://leetcode.com/problems/find-the-prefix-common-array-of-two-arrays/) |
-| Submitted | 2026-12-23T17:27:51.141Z |
+| Submitted | 2026-12-24T14:53:58.900Z |
 
 
 ## Problem Statement
