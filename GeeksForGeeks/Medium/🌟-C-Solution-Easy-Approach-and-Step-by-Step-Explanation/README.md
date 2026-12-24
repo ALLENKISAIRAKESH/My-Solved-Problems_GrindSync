@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/lexicographically-largest-permutation/1](https://www.geeksforgeeks.org/problems/lexicographically-largest-permutation/1) |
-| Submitted | 2026-12-23T17:33:04.519Z |
+| URL | [https://www.geeksforgeeks.org/problems/longest-equal-subarray-with-at-most-k-increments/1](https://www.geeksforgeeks.org/problems/longest-equal-subarray-with-at-most-k-increments/1) |
+| Submitted | 2026-12-24T15:15:10.654Z |
 
 
 ## Problem Statement
@@ -15,18 +15,34 @@ MenuBack to Explore Page
 ## Solution
 
 ```python
-from collections import deque
 class Solution:
-    def largestPermutation(self, arr):
-        res = deque()
+    def longestEqualK(self, arr: list[int], k: int) -> int:
+        n = len(arr)
+        q = []
+        head = 0
+        left = 0
+        total = 0
+        ans = 0
 
-        for x in arr:
-            if not res or x >= res[0]:
-                res.appendleft(x)
-            else:
-                res.append(x)
+        for right in range(n):
+            total += arr[right]
 
-        return list(res)
+            while len(q) > head and arr[q[-1]] <= arr[right]:
+                q.pop()
+
+            q.append(right)
+
+            while arr[q[head]] * (right - left + 1) - total > k:
+                total -= arr[left]
+
+                if q[head] == left:
+                    head += 1
+
+                left += 1
+
+            ans = max(ans, right - left + 1)
+
+        return ans
 ```
 
 ---
