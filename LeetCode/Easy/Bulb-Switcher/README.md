@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/bulb-switcher/](https://leetcode.com/problems/bulb-switcher/) |
-| Submitted | 2026-12-24T15:11:35.872Z |
+| Submitted | 2026-12-24T15:11:54.339Z |
 
 
 ## Problem Statement
@@ -51,6 +51,7 @@ Constraints:
 ```original
 class Solution:
     def bulbSwitch(self, n: int) -> int:
+        return int(n ** 0.5)
 ```
 
 ---
