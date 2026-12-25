@@ -1,28 +1,29 @@
 class Solution:
-    def longestEqualK(self, arr: list[int], k: int) -> int:
-        n = len(arr)
-        q = []
-        head = 0
-        left = 0
-        total = 0
-        ans = 0
+    def findNthTerm(self, n: int, arr: list[int]) -> int:
+        mod = 10**9 + 7
+        k = len(arr)
+        seq = [x % mod for x in arr]
 
-        for right in range(n):
-            total += arr[right]
+        product = 1
+        for x in seq:
+            product = (product * x) % mod
 
-            while len(q) > head and arr[q[-1]] <= arr[right]:
-                q.pop()
+        zeros = 0
 
-            q.append(right)
+        for i in range(k, n + 1):
+            val = product if zeros == 0 else 0
+            old = seq[i - k]
 
-            while arr[q[head]] * (right - left + 1) - total > k:
-                total -= arr[left]
+            seq.append(val)
 
-                if q[head] == left:
-                    head += 1
+            if old == 0:
+                zeros -= 1
+            else:
+                product = (product * pow(old, mod - 2, mod)) % mod
 
-                left += 1
+            if val == 0:
+                zeros += 1
+            else:
+                product = (product * val) % mod
 
-            ans = max(ans, right - left + 1)
-
-        return ans
+        return seq[n]
