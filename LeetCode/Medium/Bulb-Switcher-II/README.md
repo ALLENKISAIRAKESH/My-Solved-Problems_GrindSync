@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/bulb-switcher-ii/](https://leetcode.com/problems/bulb-switcher-ii/) |
-| Submitted | 2026-12-25T12:43:32.024Z |
+| Submitted | 2026-12-25T12:44:51.441Z |
 
 
 ## Problem Statement
@@ -67,6 +67,37 @@ Constraints:
 ```original
 class Solution:
     def flipLights(self, n: int, presses: int) -> int:
+        if presses == 0:
+            return 1
+
+        n = min(n, 6)
+        patterns = set()
+
+        for mask in range(16):
+            count = bin(mask).count('1')
+
+            if count > presses or (presses - count) % 2:
+                continue
+
+            state = 0
+
+            for i in range(n):
+                bit = 1
+
+                if mask & 1:
+                    bit ^= 1
+                if mask & 2 and (i + 1) % 2 == 0:
+                    bit ^= 1
+                if mask & 4 and (i + 1) % 2 == 1:
+                    bit ^= 1
+                if mask & 8 and (i + 1) % 3 == 1:
+                    bit ^= 1
+
+                state |= bit << i
+
+            patterns.add(state)
+
+        return len(patterns)
 ```
 
 ---
