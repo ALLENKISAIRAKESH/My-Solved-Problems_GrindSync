@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | tag |
 | URL | [https://leetcode.com/problems/toggle-light-bulbs/](https://leetcode.com/problems/toggle-light-bulbs/) |
-| Submitted | 2026-12-26T19:42:48.472Z |
+| Submitted | 2026-12-26T19:44:17.423Z |
 
 
 ## Problem Statement
@@ -71,6 +71,15 @@ Constraints:
 ```tag
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        on = set()
+
+        for bulb in bulbs:
+            if bulb in on:
+                on.remove(bulb)
+            else:
+                on.add(bulb)
+
+        return sorted(on)
 ```
 
 ---
