@@ -1,29 +1,13 @@
 class Solution:
-    def findNthTerm(self, n: int, arr: list[int]) -> int:
-        mod = 10**9 + 7
-        k = len(arr)
-        seq = [x % mod for x in arr]
+    def bitonicArray(self, n: int, l: int, r: int) -> list[int]:
+        d = r - l
 
-        product = 1
-        for x in seq:
-            product = (product * x) % mod
+        if n > 2 * d + 1:
+            return [-1]
 
-        zeros = 0
+        p = max(1, n - 1 - d)
 
-        for i in range(k, n + 1):
-            val = product if zeros == 0 else 0
-            old = seq[i - k]
+        ans = list(range(r - p, r + 1))
+        ans += list(range(r - 1, r - (n - p), -1))
 
-            seq.append(val)
-
-            if old == 0:
-                zeros -= 1
-            else:
-                product = (product * pow(old, mod - 2, mod)) % mod
-
-            if val == 0:
-                zeros += 1
-            else:
-                product = (product * val) % mod
-
-        return seq[n]
+        return ans

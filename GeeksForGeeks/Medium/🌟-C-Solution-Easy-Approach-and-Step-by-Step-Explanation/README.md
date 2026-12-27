@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/nth-term-in-product-of-previous-k-terms-series/1](https://www.geeksforgeeks.org/problems/nth-term-in-product-of-previous-k-terms-series/1) |
-| Submitted | 2026-12-25T14:41:56.692Z |
+| URL | [https://www.geeksforgeeks.org/problems/lexicographically-largest-bitonic-sequence--104046/1](https://www.geeksforgeeks.org/problems/lexicographically-largest-bitonic-sequence--104046/1) |
+| Submitted | 2026-12-27T14:30:32.374Z |
 
 
 ## Problem Statement
@@ -16,34 +16,18 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def findNthTerm(self, n: int, arr: list[int]) -> int:
-        mod = 10**9 + 7
-        k = len(arr)
-        seq = [x % mod for x in arr]
+    def bitonicArray(self, n: int, l: int, r: int) -> list[int]:
+        d = r - l
 
-        product = 1
-        for x in seq:
-            product = (product * x) % mod
+        if n > 2 * d + 1:
+            return [-1]
 
-        zeros = 0
+        p = max(1, n - 1 - d)
 
-        for i in range(k, n + 1):
-            val = product if zeros == 0 else 0
-            old = seq[i - k]
+        ans = list(range(r - p, r + 1))
+        ans += list(range(r - 1, r - (n - p), -1))
 
-            seq.append(val)
-
-            if old == 0:
-                zeros -= 1
-            else:
-                product = (product * pow(old, mod - 2, mod)) % mod
-
-            if val == 0:
-                zeros += 1
-            else:
-                product = (product * val) % mod
-
-        return seq[n]
+        return ans
 ```
 
 ---
