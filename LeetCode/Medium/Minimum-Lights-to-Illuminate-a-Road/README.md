@@ -6,7 +6,7 @@
 | Difficulty | Medium |
 | Language | original |
 | URL | [https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) |
-| Submitted | 2026-12-28T16:11:27.814Z |
+| Submitted | 2026-12-28T16:13:11.985Z |
 
 
 ## Problem Statement
@@ -75,18 +75,23 @@ Constraints:
 class Solution:
     def minLights(self, lights: list[int]) -> int:
         n = len(lights)
-        covered = -1
+        reach = [-1] * n
+
+        for i, v in enumerate(lights):
+            if v > 0:
+                left = max(0, i - v)
+                right = min(n - 1, i + v)
+                reach[left] = max(reach[left], right)
+
         ans = 0
+        covered = -1
 
         for i in range(n):
-            if i <= covered:
-                continue
+            covered = max(covered, reach[i])
 
-            if lights[i] > 0:
-                covered = i + lights[i]
-            else:
+            if i > covered:
                 ans += 1
-                covered = i + 1
+                covered = min(n - 1, i + 2)
 
         return ans
 ```
