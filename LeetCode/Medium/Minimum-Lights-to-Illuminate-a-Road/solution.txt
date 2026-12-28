@@ -1,2 +1,17 @@
 class Solution:
     def minLights(self, lights: list[int]) -> int:
+        n = len(lights)
+        covered = -1
+        ans = 0
+
+        for i in range(n):
+            if i <= covered:
+                continue
+
+            if lights[i] > 0:
+                covered = i + lights[i]
+            else:
+                ans += 1
+                covered = i + 1
+
+        return ans
