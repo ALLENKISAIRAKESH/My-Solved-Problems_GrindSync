@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/](https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/) |
-| Submitted | 2026-12-29T16:35:22.338Z |
+| Submitted | 2026-12-29T16:36:41.540Z |
 
 
 ## Problem Statement
@@ -74,8 +74,34 @@ Constraints:
 ## Solution
 
 ```original
+from typing import List
+
 class Solution:
     def maxProfit(self, n: int, edges: List[List[int]], score: List[int]) -> int:
+        pre = [0] * n
+
+        for u, v in edges:
+            pre[v] |= 1 << u
+
+        size = 1 << n
+        dp = [0] + [float('-inf')] * (size - 1)
+
+        for mask in range(size):
+            if dp[mask] == float('-inf'):
+                continue
+
+            pos = mask.bit_count() + 1
+
+            for i in range(n):
+                bit = 1 << i
+
+                if not (mask & bit) and (pre[i] & mask) == pre[i]:
+                    new_mask = mask | bit
+                    profit = dp[mask] + score[i] * pos
+
+                    dp[new_mask] = max(dp[new_mask], profit)
+
+        return dp[-1]
 ```
 
 ---
