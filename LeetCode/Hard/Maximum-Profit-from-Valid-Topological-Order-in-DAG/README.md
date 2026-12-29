@@ -6,7 +6,7 @@
 | Difficulty | Hard |
 | Language | original |
 | URL | [https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/](https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/) |
-| Submitted | 2026-12-29T16:36:41.540Z |
+| Submitted | 2026-12-29T16:36:50.123Z |
 
 
 ## Problem Statement
@@ -74,8 +74,6 @@ Constraints:
 ## Solution
 
 ```original
-from typing import List
-
 class Solution:
     def maxProfit(self, n: int, edges: List[List[int]], score: List[int]) -> int:
         pre = [0] * n
