@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/kth-distinct-string-in-an-array/](https://leetcode.com/problems/kth-distinct-string-in-an-array/) |
-| Submitted | 2026-12-30T18:33:56.549Z |
+| Submitted | 2026-12-30T18:33:59.657Z |
 
 
 ## Problem Statement
@@ -56,9 +56,6 @@ Constraints:
 ## Solution
 
 ```original
-from collections import Counter
-
-
 class Solution:
     def kthDistinct(self, arr: list[str], k: int) -> str:
         freq = Counter(arr)
