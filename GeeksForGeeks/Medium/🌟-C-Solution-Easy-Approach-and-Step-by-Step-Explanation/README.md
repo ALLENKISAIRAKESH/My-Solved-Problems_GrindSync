@@ -4,8 +4,8 @@
 |-------|-------|
 | Platform | GeeksForGeeks |
 | Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/lexicographically-largest-bitonic-sequence--104046/1](https://www.geeksforgeeks.org/problems/lexicographically-largest-bitonic-sequence--104046/1) |
-| Submitted | 2026-12-27T14:30:32.374Z |
+| URL | [https://www.geeksforgeeks.org/problems/bridge-and-torch-problem/1](https://www.geeksforgeeks.org/problems/bridge-and-torch-problem/1) |
+| Submitted | 2026-12-30T17:15:23.722Z |
 
 
 ## Problem Statement
@@ -16,18 +16,28 @@ MenuBack to Explore Page
 
 ```python
 class Solution:
-    def bitonicArray(self, n: int, l: int, r: int) -> list[int]:
-        d = r - l
+    def minTime(self, times: list[int]) -> int:
+        n = len(times)
+        times.sort()
 
-        if n > 2 * d + 1:
-            return [-1]
+        if n == 1:
+            return times[0]
+        if n == 2:
+            return times[1]
+        if n == 3:
+            return times[0] + times[1] + times[2]
 
-        p = max(1, n - 1 - d)
+        dp = [0] * n
+        dp[0] = times[0]
+        dp[1] = times[1]
+        dp[2] = times[0] + times[1] + times[2]
 
-        ans = list(range(r - p, r + 1))
-        ans += list(range(r - 1, r - (n - p), -1))
+        for i in range(3, n):
+            opt1 = dp[i - 1] + times[0] + times[i]
+            opt2 = dp[i - 2] + times[0] + 2 * times[1] + times[i]
+            dp[i] = min(opt1, opt2)
 
-        return ans
+        return dp[n - 1]
 ```
 
 ---
