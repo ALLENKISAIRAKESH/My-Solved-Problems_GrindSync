@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/find-center-of-star-graph/](https://leetcode.com/problems/find-center-of-star-graph/) |
-| Submitted | 2026-12-31T15:44:07.900Z |
+| Submitted | 2026-12-31T15:44:15.963Z |
 
 
 ## Problem Statement
@@ -44,7 +44,8 @@ Constraints:
 
 ```original
 class Solution:
-    def findCenter(self, edges: list[list[int]]) -> int:
+    def findCenter(self, edges: List[List[int]]) -> int:
+        return edges[0][0] if edges[0][0] in edges[1] else edges[0][1]
 ```
 
 ---
