@@ -1,23 +1,33 @@
 class Solution:
-    def minTime(self, times: list[int]) -> int:
-        n = len(times)
-        times.sort()
+    def rotation(self, n: int) -> list[int]:
+        bit = [0] * (n + 1)
+        for i in range(1, n + 1):
+            bit[i] = i & -i
 
-        if n == 1:
-            return times[0]
-        if n == 2:
-            return times[1]
-        if n == 3:
-            return times[0] + times[1] + times[2]
+        def add(i: int, delta: int) -> None:
+            while i <= n:
+                bit[i] += delta
+                i += i & -i
 
-        dp = [0] * n
-        dp[0] = times[0]
-        dp[1] = times[1]
-        dp[2] = times[0] + times[1] + times[2]
+        def find_kth(k: int) -> int:
+            idx = 0
+            step = 1 << (n.bit_length() - 1)
+            while step:
+                nxt = idx + step
+                if nxt <= n and bit[nxt] < k:
+                    k -= bit[nxt]
+                    idx = nxt
+                step >>= 1
+            return idx + 1 
 
-        for i in range(3, n):
-            opt1 = dp[i - 1] + times[0] + times[i]
-            opt2 = dp[i - 2] + times[0] + 2 * times[1] + times[i]
-            dp[i] = min(opt1, opt2)
+        ans = [0] * n
+        remaining = n
+        cur_rank = 0  
+        for k in range(1, n + 1):
+            cur_rank = (cur_rank + k) % remaining
+            pos = find_kth(cur_rank + 1)
+            ans[pos - 1] = k
+            add(pos, -1)
+            remaining -= 1
 
-        return dp[n - 1]
+        return ans
