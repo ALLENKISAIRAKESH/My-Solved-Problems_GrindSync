@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/first-bad-version/](https://leetcode.com/problems/first-bad-version/) |
-| Submitted | 2027-01-01T16:09:32.838Z |
+| Submitted | 2027-01-01T16:09:37.177Z |
 
 
 ## Problem Statement
@@ -47,8 +47,6 @@ Constraints:
 # The isBadVersion API is already defined for you.
 # def isBadVersion(version: int) -> bool:
 
-class Solution:
-    def firstBadVersion(self, n: int) -> int:
 class Solution:
     def firstBadVersion(self, n: int) -> int:
         l, r = 1, n
