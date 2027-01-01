@@ -4,9 +4,9 @@
 |-------|-------|
 | Platform | LeetCode |
 | Difficulty | Easy |
-| Language | python3 |
+| Language | original |
 | URL | [https://leetcode.com/problems/first-bad-version/](https://leetcode.com/problems/first-bad-version/) |
-| Submitted | 2027-01-01T16:09:16.341Z |
+| Submitted | 2027-01-01T16:09:32.838Z |
 
 
 ## Problem Statement
@@ -18,7 +18,7 @@ Suppose you have n versions [1, 2, ..., n] and you want to find out the first ba
 You are given an API bool isBadVersion(version) which returns whether version is bad. Implement a function to find the first bad version. You should minimize the number of calls to the API.
 
  
-Example 1:
+OriginalPython3Example 1:
 
 Input: n = 5, bad = 4
 Output: 4
@@ -43,12 +43,22 @@ Constraints:
 
 ## Solution
 
-```python
+```original
 # The isBadVersion API is already defined for you.
 # def isBadVersion(version: int) -> bool:
 
 class Solution:
     def firstBadVersion(self, n: int) -> int:
+class Solution:
+    def firstBadVersion(self, n: int) -> int:
+        l, r = 1, n
+        while l < r:
+            m = l + (r - l) // 2
+            if isBadVersion(m):
+                r = m
+            else:
+                l = m + 1
+        return l
 ```
 
 ---
