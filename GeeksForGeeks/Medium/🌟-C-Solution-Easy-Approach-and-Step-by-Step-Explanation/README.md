@@ -3,9 +3,9 @@
 | Field | Value |
 |-------|-------|
 | Platform | GeeksForGeeks |
-| Language | python3 |
-| URL | [https://www.geeksforgeeks.org/problems/card-rotation5834/1](https://www.geeksforgeeks.org/problems/card-rotation5834/1) |
-| Submitted | 2026-12-31T15:46:09.400Z |
+| Language | java |
+| URL | [https://www.geeksforgeeks.org/problems/split-into-subsequences/1](https://www.geeksforgeeks.org/problems/split-into-subsequences/1) |
+| Submitted | 2027-01-01T16:12:51.888Z |
 
 
 ## Problem Statement
@@ -14,40 +14,28 @@ MenuBack to Explore Page
 
 ## Solution
 
-```python
+```java
 class Solution:
-    def rotation(self, n: int) -> list[int]:
-        bit = [0] * (n + 1)
-        for i in range(1, n + 1):
-            bit[i] = i & -i
+    def minDecreasingSub(self, arr: list[int]) -> int:
+        tails = []
 
-        def add(i: int, delta: int) -> None:
-            while i <= n:
-                bit[i] += delta
-                i += i & -i
+        for x in arr:
+            left, right = 0, len(tails)
 
-        def find_kth(k: int) -> int:
-            idx = 0
-            step = 1 << (n.bit_length() - 1)
-            while step:
-                nxt = idx + step
-                if nxt <= n and bit[nxt] < k:
-                    k -= bit[nxt]
-                    idx = nxt
-                step >>= 1
-            return idx + 1 
+            while left < right:
+                mid = (left + right) // 2
 
-        ans = [0] * n
-        remaining = n
-        cur_rank = 0  
-        for k in range(1, n + 1):
-            cur_rank = (cur_rank + k) % remaining
-            pos = find_kth(cur_rank + 1)
-            ans[pos - 1] = k
-            add(pos, -1)
-            remaining -= 1
+                if tails[mid] > x:
+                    right = mid
+                else:
+                    left = mid + 1
 
-        return ans
+            if left < len(tails):
+                tails[left] = x
+            else:
+                tails.append(x)
+
+        return len(tails)
 ```
 
 ---
