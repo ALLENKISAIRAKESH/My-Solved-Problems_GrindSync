@@ -6,7 +6,7 @@
 | Difficulty | Easy |
 | Language | original |
 | URL | [https://leetcode.com/problems/second-largest-digit-in-a-string/](https://leetcode.com/problems/second-largest-digit-in-a-string/) |
-| Submitted | 2027-01-02T15:10:43.166Z |
+| Submitted | 2027-01-02T15:11:22.404Z |
 
 
 ## Problem Statement
@@ -42,6 +42,15 @@ Constraints:
 ```original
 class Solution:
     def secondHighest(self, s: str) -> int:
+        a = b = -1
+        for c in s:
+            if c.isdigit():
+                d = int(c)
+                if d > a:
+                    b, a = a, d
+                elif b < d < a:
+                    b = d
+        return b
 ```
 
 ---

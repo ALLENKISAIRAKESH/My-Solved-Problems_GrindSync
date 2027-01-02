@@ -1,2 +1,11 @@
 class Solution:
     def secondHighest(self, s: str) -> int:
+        a = b = -1
+        for c in s:
+            if c.isdigit():
+                d = int(c)
+                if d > a:
+                    b, a = a, d
+                elif b < d < a:
+                    b = d
+        return b
