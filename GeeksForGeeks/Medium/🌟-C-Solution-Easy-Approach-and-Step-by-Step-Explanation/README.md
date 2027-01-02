@@ -3,9 +3,9 @@
 | Field | Value |
 |-------|-------|
 | Platform | GeeksForGeeks |
-| Language | java |
-| URL | [https://www.geeksforgeeks.org/problems/split-into-subsequences/1](https://www.geeksforgeeks.org/problems/split-into-subsequences/1) |
-| Submitted | 2027-01-01T16:12:51.888Z |
+| Language | python3 |
+| URL | [https://www.geeksforgeeks.org/problems/number-of-subarrays-with-maximum-values-in-given-range5949/1](https://www.geeksforgeeks.org/problems/number-of-subarrays-with-maximum-values-in-given-range5949/1) |
+| Submitted | 2027-01-02T15:29:25.899Z |
 
 
 ## Problem Statement
@@ -14,28 +14,17 @@ MenuBack to Explore Page
 
 ## Solution
 
-```java
+```python
 class Solution:
-    def minDecreasingSub(self, arr: list[int]) -> int:
-        tails = []
+    def countSubarrays(self, arr: list[int], l: int, r: int) -> int:
+        def f(k: int) -> int:
+            res = c = 0
+            for x in arr:
+                c = c + 1 if x <= k else 0
+                res += c
+            return res
 
-        for x in arr:
-            left, right = 0, len(tails)
-
-            while left < right:
-                mid = (left + right) // 2
-
-                if tails[mid] > x:
-                    right = mid
-                else:
-                    left = mid + 1
-
-            if left < len(tails):
-                tails[left] = x
-            else:
-                tails.append(x)
-
-        return len(tails)
+        return f(r) - f(l - 1)
 ```
 
 ---
